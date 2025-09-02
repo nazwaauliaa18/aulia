@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      width: 320px;
+    }
+    .display {
+      background: #fff;
+      height: 60px;
+      border-radius: 5px;
+      margin-bottom: 16px;
+      text-align: right;
+      font-size: 2em;
+      padding: 0 10px;
+      line-height: 60px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    button {
+      height: 48px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 5px;
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button.operator {
+      background: #ff9800;
+      color: #fff;
+    }
+    button.equal {
+      background: #2196f3;
+      color: #fff;
+      grid-column: span 2;
+    }
+    button.clear {
+      background: #e53935;
+      color: #fff;
+      grid-column: span 2;
+    }
+    button:hover {
+      background: #555;
+    }
+    button.operator:hover {
+      background: #ffa726;
+    }
+    button.equal:hover {
+      background: #64b5f6;
+    }
+    button.clear:hover {
+      background: #ef5350;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button class="operator" onclick="press('/')">÷</button>
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button class="operator" onclick="press('*')">×</button>
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button class="operator" onclick="press('-')">−</button>
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+      <button class="operator" onclick="press('+')">+</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+  </div>
+  <script>
+    let display = document.getElementById('display');
+    let currentInput = '';
+    let resultDisplayed = false;
+
+    function press(val) {
+      if (resultDisplayed) {
+        if ('0123456789.'.includes(val)) {
+          currentInput = '';
+        }
+        resultDisplayed = false;
+      }
+      if (val === '.' && currentInput.match(/(\.\d*)?$/)[0].includes('.')) {
+        // Prevent multiple decimals in a number
+        return;
+      }
+      currentInput += val;
+      display.textContent = currentInput;
+    }
+
+    function calculate() {
+      try {
+        let evalInput = currentInput.replace(/÷/g, '/').replace(/×/g, '*');
+        let result = eval(evalInput);
+        display.textContent = result;
+        currentInput = result.toString();
+        resultDisplayed = true;
+      } catch (e) {
+        display.textContent = 'Error';
+        currentInput = '';
+        resultDisplayed = true;
+      }
+    }
+
+    function clearDisplay() {
+      currentInput = '';
+      display.textContent = '0';
+    }
+  </script>
+</body>
+</html>
